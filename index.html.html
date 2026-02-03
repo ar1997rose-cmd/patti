@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Thomas ❤️</title>
+  <style>
+    body {
+      background: #ffe5ec;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .card {
+      background: #ffd6e0;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      width: 340px;
+      height: 450px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide img {
+      max-width: 80%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .slide p {
+      font-size: 18px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #ff5c8a;
+      color: white;
+      transition: left 0.05s ease, top 0.05s ease;
+      position: relative;
+    }
+
+    .no-btn {
+      background: #ff8fab;
+    }
+
+    .hidden { display: none; }
+
+    .hearts {
+      position: fixed;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Slide 1 -->
+  <div class="slide" id="s1">
+    <img src="https://media1.tenor.com/m/guT_aX7923MAAAAd/cat-cute.gif" alt="Cute Cat GIF">
+    <p>Will you be my Valentine, Thomas? 💖</p>
+    <div class="buttons">
+      <button onclick="yes()">Yes</button>
+      <button class="no-btn" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide hidden" id="s2">
+    <img src="https://media.tenor.com/9Y-eDAjvU1sAAAAi/love-you.gif" alt="Love You GIF">
+    <p>Knew it babe 😌❤️</p>
+  </div>
+
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const card = document.querySelector(".card");
+
+  // Yes button click
+  function yes() {
+    document.getElementById("s1").classList.add("hidden");
+    document.getElementById("s2").classList.remove("hidden");
+    launchHearts();
+  }
+
+  // Flying hearts animation
+  function launchHearts() {
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.className = "hearts";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.innerHTML = "❤️";
+      heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  }
+
+  // Chaos movement: No button runs fast in random directions
+  noBtn.addEventListener("mouseover", function(e){
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const cardWidth = card.clientWidth;
+    const cardHeight = card.clientHeight;
+
+    const jumpX = Math.random() * 150 + 50;
+    const jumpY = Math.random() * 100 + 30;
+    const dirX = Math.random() < 0.5 ? -1 : 1;
+    const dirY = Math.random() < 0.5 ? -1 : 1;
+
+    let newX = noBtn.offsetLeft + jumpX * dirX;
+    let newY = noBtn.offsetTop + jumpY * dirY;
+
+    newX = Math.max(0, Math.min(cardWidth - btnWidth, newX));
+    newY = Math.max(0, Math.min(cardHeight - btnHeight, newY));
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = newX + "px";
+    noBtn.style.top = newY + "px";
+  });
+</script>
+
+</body>
+</html>
